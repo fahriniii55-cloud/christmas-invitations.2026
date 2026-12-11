@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Perayaan Natal Bersama - Keluarga Besar Jurusan Kehutanan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fbf7f3;
+      --bg-mint: #eef6f1;
+      --bg-blush: #f9edf0;
+      --sage-dark: #284b3e;
+      --sage-mid: #4c7866;
+      --sage-soft: #9ec5b5;
+      --rose-dusty: #a86b78;
+      --rose-pastel: #f4b6c2;
+      --gold-muted: #b08d57;
+      --gold-light: #e5cfa7;
+      --text-main: #2c3e36;
+      --text-muted: #5a6e65;
+      --card-bg: rgba(255, 255, 255, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(145deg, var(--bg-mint) 0%, var(--bg-cream) 48%, var(--bg-blush) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    /* Snow & Sparkle Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Floating Botanical Corner SVGs */
+    .corner-ornament {
+      position: fixed;
+      width: 210px;
+      height: 210px;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0.72;
+      animation: gentleSway 7s ease-in-out infinite alternate;
+    }
+
+    .corner-tl {
+      top: -15px;
+      left: -15px;
+      transform-origin: top left;
+    }
+
+    .corner-tr {
+      top: -15px;
+      right: -15px;
+      transform: scaleX(-1);
+      transform-origin: top right;
+      animation-delay: 1.5s;
+    }
+
+    .corner-bl {
+      bottom: -15px;
+      left: -15px;
+      transform: scaleY(-1);
+      transform-origin: bottom left;
+      animation-delay: 2.5s;
+    }
+
+    .corner-br {
+      bottom: -15px;
+      right: -15px;
+      transform: scale(-1, -1);
+      transform-origin: bottom right;
+      animation-delay: 3.5s;
+    }
+
+    @keyframes gentleSway {
+      0% { transform: rotate(0deg) scale(var(--sx, 1), var(--sy, 1)); }
+      100% { transform: rotate(2.5deg) scale(var(--sx, 1), var(--sy, 1)); }
+    }
+
+    .corner-tl { --sx: 1; --sy: 1; }
+    .corner-tr { --sx: -1; --sy: 1; }
+    .corner-bl { --sx: 1; --sy: -1; }
+    .corner-br { --sx: -1; --sy: -1; }
+
+    /* Cover Screen */
+    #cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f4faf6 45%, #f9ecee 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+    }
+
+    #cover-screen.opened {
+      opacity: 0;
+      transform: translateY(-40px) scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-card {
+      max-width: 460px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(176, 141, 87, 0.35);
+      border-radius: 28px;
+      padding: 40px 28px;
+      box-shadow: 0 24px 60px rgba(40, 75, 62, 0.1);
+      position: relative;
+      animation: floatUp 1s ease-out;
+    }
+
+    @keyframes floatUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cover-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--rose-dusty);
+      background: #fdf2f4;
+      border: 1px solid #f2cfd6;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 8vw, 4.1rem);
+      color: var(--gold-muted);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .cover-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--sage-dark);
+      text-transform: uppercase;
+    }
+
+    .cover-dept {
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: var(--sage-mid);
+      margin-top: 4px;
+      margin-bottom: 24px;
+    }
+
+    .guest-box {
+      background: linear-gradient(135deg, #f5faf7, #fdf6f7);
+      border: 1px dashed rgba(176, 141, 87, 0.45);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 26px;
+    }
+
+    .guest-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .guest-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--sage-dark), var(--sage-mid));
+      color: #ffffff;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(40, 75, 62, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(40, 75, 62, 0.32);
+    }
+
+    /* Music Floating Button */
+    #music-toggle {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 90;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid var(--gold-light);
+      color: var(--sage-dark);
+      box-shadow: 0 8px 20px rgba(40, 75, 62, 0.15);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    #music-toggle:hover {
+      transform: scale(1.08);
+    }
+
+    #music-toggle.playing svg {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 20px 90px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 16px 42px rgba(40, 75, 62, 0.07), 0 0 0 1px rgba(176, 141, 87, 0.18);
+      border-radius: 28px;
+      padding: 38px 28px;
+      margin-bottom: 26px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .section-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .divider-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px auto;
+      color: var(--gold-muted);
+    }
+
+    .divider-ornament::before,
+    .divider-ornament::after {
+      content: "";
+      height: 1px;
+      width: 55px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    .greeting-text {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Theme Box */
+    .theme-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--rose-dusty);
+      margin-bottom: 10px;
+    }
+
+    .theme-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.65rem, 4.5vw, 2.15rem);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--sage-dark);
+      line-height: 1.35;
+      padding: 18px 22px;
+      background: linear-gradient(135deg, rgba(238, 246, 241, 0.8), rgba(249, 237, 240, 0.8));
+      border-radius: 20px;
+      border: 1px solid rgba(176, 141, 87, 0.25);
+    }
+
+    /* Countdown */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .count-item {
+      background: #ffffff;
+      border: 1px solid rgba(158, 197, 181, 0.45);
+      border-radius: 16px;
+      padding: 12px 6px;
+      box-shadow: 0 6px 16px rgba(40, 75, 62, 0.04);
+    }
+
+    .count-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      line-height: 1.1;
+    }
+
+    .count-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-top: 2px;
+    }
+
+    /* Event Details Grid */
+    .details-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(176, 141, 87, 0.2);
+      border-radius: 18px;
+      padding: 15px 18px;
+    }
+
+    .detail-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eaf5ef, #fceef1);
+      color: var(--sage-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .detail-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--rose-dusty);
+      font-weight: 600;
+    }
+
+    .detail-value {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--sage-dark);
+    }
+
+    /* Dresscode Swatches (No Color Names as Requested) */
+    .dresscode-box {
+      margin-top: 22px;
+      padding: 22px 18px;
+      background: linear-gradient(135deg, #ffffff, #fcf8f9);
+      border-radius: 22px;
+      border: 1px solid rgba(244, 182, 194, 0.45);
+    }
+
+    .dresscode-heading {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--rose-dusty);
+      font-weight: 700;
+    }
+
+    .dresscode-type {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin: 2px 0 14px;
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), inset 0 0 0 2px rgba(255, 255, 255, 0.75);
+      transition: transform 0.25s ease;
+    }
+
+    .swatch-circle:hover {
+      transform: scale(1.16) translateY(-2px);
+    }
+
+    /* RSVP & Wishes Form */
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--sage-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(158, 197, 181, 0.65);
+      background: rgba(255, 255, 255, 0.92);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--sage-mid);
+    }
+
+    .wishes-list {
+      margin-top: 22px;
+      max-height: 250px;
+      overflow-y: auto;
+      display: grid;
+      gap: 10px;
+      text-align: left;
+      padding-right: 4px;
+    }
+
+    .wish-item {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 1px solid rgba(158, 197, 181, 0.35);
+    }
+
+    .wish-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .wish-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--sage-dark);
+    }
+
+    .wish-badge {
+      font-size: 0.7rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #eef6f1;
+      color: var(--sage-mid);
+      font-weight: 600;
+    }
+
+    .wish-msg {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Share Link Generator */
+    .share-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-secondary {
+      background: #fdf2f4;
+      color: var(--rose-dusty);
+      border: 1px solid #f2cfd6;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #fae4e8;
+    }
+
+    .closing-sign {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin-top: 16px;
+    }
+
+    @media (max-width: 480px) {
+      .corner-ornament { width: 145px; height: 145px; }
+      .section-card { padding: 30px 20px; }
+      .share-box { flex-direction: column; }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Pastel Botanical Corner Ornaments -->
+  <svg class="corner-ornament corner-tl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 10 C65 18, 115 48, 155 105" stroke="#8ab8a6" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M10 10 C20 70, 48 122, 98 165" stroke="#9ec5b5" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="52" cy="24" rx="16" ry="7" transform="rotate(18 52 24)" fill="#b8d8cb"/>
+    <ellipse cx="88" cy="42" rx="17" ry="7" transform="rotate(32 88 42)" fill="#9ec5b5"/>
+    <ellipse cx="122" cy="68" rx="16" ry="7" transform="rotate(44 122 68)" fill="#c7e2d7"/>
+    <ellipse cx="26" cy="58" rx="7" ry="16" transform="rotate(-18 26 58)" fill="#b8d8cb"/>
+    <ellipse cx="46" cy="96" rx="7" ry="17" transform="rotate(-28 46 96)" fill="#9ec5b5"/>
+    <ellipse cx="72" cy="130" rx="7" ry="16" transform="rotate(-38 72 130)" fill="#c7e2d7"/>
+    <circle cx="35" cy="35" r="14" fill="#f7cad3"/>
+    <circle cx="35" cy="35" r="7" fill="#f4b6c2"/>
+    <circle cx="35" cy="35" r="3" fill="#d9b37c"/>
+    <circle cx="72" cy="22" r="4" fill="#e5cfa7"/>
+    <circle cx="106" cy="52" r="3.5" fill="#f4b6c2"/>
+    <circle cx="24" cy="82" r="4" fill="#e5cfa7"/>
+  </svg>
+  <svg class="corner-ornament corner-tr" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 10 C65 18, 115 48, 155 105" stroke="#8ab8a6" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M10 10 C20 70, 48 122, 98 165" stroke="#9ec5b5" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="52" cy="24" rx="16" ry="7" transform="rotate(18 52 24)" fill="#b8d8cb"/>
+    <ellipse cx="88" cy="42" rx="17" ry="7" transform="rotate(32 88 42)" fill="#9ec5b5"/>
+    <ellipse cx="122" cy="68" rx="16" ry="7" transform="rotate(44 122 68)" fill="#c7e2d7"/>
+    <ellipse cx="26" cy="58" rx="7" ry="16" transform="rotate(-18 26 58)" fill="#b8d8cb"/>
+    <ellipse cx="46" cy="96" rx="7" ry="17" transform="rotate(-28 46 96)" fill="#9ec5b5"/>
+    <circle cx="35" cy="35" r="14" fill="#f7cad3"/>
+    <circle cx="35" cy="35" r="7" fill="#f4b6c2"/>
+    <circle cx="35" cy="35" r="3" fill="#d9b37c"/>
+  </svg>
+  <svg class="corner-ornament corner-bl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 10 C65 18, 115 48, 155 105" stroke="#8ab8a6" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M10 10 C20 70, 48 122, 98 165" stroke="#9ec5b5" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="52" cy="24" rx="16" ry="7" transform="rotate(18 52 24)" fill="#b8d8cb"/>
+    <ellipse cx="88" cy="42" rx="17" ry="7" transform="rotate(32 88 42)" fill="#9ec5b5"/>
+    <ellipse cx="26" cy="58" rx="7" ry="16" transform="rotate(-18 26 58)" fill="#b8d8cb"/>
+    <ellipse cx="46" cy="96" rx="7" ry="17" transform="rotate(-28 46 96)" fill="#9ec5b5"/>
+    <circle cx="35" cy="35" r="14" fill="#f7cad3"/>
+    <circle cx="35" cy="35" r="7" fill="#f4b6c2"/>
+    <circle cx="35" cy="35" r="3" fill="#d9b37c"/>
+  </svg>
+  <svg class="corner-ornament corner-br" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 10 C65 18, 115 48, 155 105" stroke="#8ab8a6" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M10 10 C20 70, 48 122, 98 165" stroke="#9ec5b5" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="52" cy="24" rx="16" ry="7" transform="rotate(18 52 24)" fill="#b8d8cb"/>
+    <ellipse cx="88" cy="42" rx="17" ry="7" transform="rotate(32 88 42)" fill="#9ec5b5"/>
+    <ellipse cx="26" cy="58" rx="7" ry="16" transform="rotate(-18 26 58)" fill="#b8d8cb"/>
+    <ellipse cx="46" cy="96" rx="7" ry="17" transform="rotate(-28 46 96)" fill="#9ec5b5"/>
+    <circle cx="35" cy="35" r="14" fill="#f7cad3"/>
+    <circle cx="35" cy="35" r="7" fill="#f4b6c2"/>
+    <circle cx="35" cy="35" r="3" fill="#d9b37c"/>
+  </svg>
+
+  <!-- Cover Screen -->
+  <section id="cover-screen">
+    <div class="cover-card">
+      <span class="cover-badge">Natal Jurusan 2026</span>
+      <h1 class="script-title">Undangan</h1>
+      <div class="cover-subtitle">Perayaan Natal Bersama</div>
+      <div class="cover-dept">Keluarga Besar Jurusan Kehutanan</div>
+
+      <div class="guest-box">
+        <div class="guest-label">Kepada Yth.</div>
+        <div class="guest-name" id="guest-display">Bapak/Ibu Dosen, Staf &amp; Mahasiswa</div>
+      </div>
+
+      <button class="btn-primary" id="open-invitation-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        Buka Undangan
+      </button>
+    </div>
+  </section>
+
+  <!-- Floating Music Button -->
+  <button id="music-toggle" title="Putar / Jeda Musik Natal" aria-label="Putar atau jeda musik Natal">
+    <svg id="music-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  </button>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Header & Greeting -->
+    <section class="section-card reveal">
+      <span class="cover-badge">Ibadah &amp; Perayaan Natal</span>
+      <h2 class="script-title">Undangan</h2>
+      <div class="cover-subtitle">Perayaan Natal Bersama</div>
+      <div class="cover-dept">Keluarga Besar Jurusan Kehutanan</div>
+
+      <div class="divider-ornament">✦</div>
+
+      <p class="greeting-text">
+        Dengan penuh sukacita dan damai Natal, kami mengundang Bapak/Ibu Dosen, Staf, Mahasiswa, serta seluruh Keluarga Besar Jurusan Kehutanan untuk menghadiri Ibadah dan Perayaan Natal bersama.
+      </p>
+    </section>
+
+    <!-- Theme & Countdown -->
+    <section class="section-card reveal">
+      <div class="theme-label">Tema Natal</div>
+      <blockquote class="theme-quote">
+        “Tumbuh dalam Terang,<br/>Berakar dalam Kasih”
+      </blockquote>
+
+      <div class="countdown-grid" id="countdown">
+        <div class="count-item">
+          <div class="count-num" id="cd-days">00</div>
+          <div class="count-label">Hari</div>
+        </div>
+        <div class="count-item">
+          <div class="count-num" id="cd-hours">00</div>
+          <div class="count-label">Jam</div>
+        </div>
+        <div class="count-item">
+          <div class="count-num" id="cd-mins">00</div>
+          <div class="count-label">Menit</div>
+        </div>
+        <div class="count-item">
+          <div class="count-num" id="cd-secs">00</div>
+          <div class="count-label">Detik</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Details & Dresscode -->
+    <section class="section-card reveal">
+      <h3 class="section-heading">Waktu &amp; Tempat Pelaksanaan</h3>
+      <div class="divider-ornament">❖</div>
+
+      <div class="details-list">
+        <div class="detail-row">
+          <div class="detail-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="detail-title">Hari / Tanggal</div>
+            <div class="detail-value">Senin, 14 Desember 2026</div>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="detail-title">Waktu</div>
+            <div class="detail-value">Pukul 16.00 - Selesai</div>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="detail-title">Tempat</div>
+            <div class="detail-value">Lt. 1 Jurusan Kehutanan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dresscode with Swatches ONLY (No Color Names) -->
+      <div class="dresscode-box">
+        <div class="dresscode-heading">Dresscode</div>
+        <div class="dresscode-type">Candy Pastel</div>
+        <div class="swatch-row" aria-label="Palet warna dresscode">
+          <span class="swatch-circle" style="background-color: #f9b4c4;"></span>
+          <span class="swatch-circle" style="background-color: #b7e4c7;"></span>
+          <span class="swatch-circle" style="background-color: #b5d8eb;"></span>
+          <span class="swatch-circle" style="background-color: #d7c3ec;"></span>
+          <span class="swatch-circle" style="background-color: #fdf0a6;"></span>
+          <span class="swatch-circle" style="background-color: #ffffff; border: 1px solid #e5e7eb;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP & Wishes -->
+    <section class="section-card reveal">
+      <h3 class="section-heading">Konfirmasi Kehadiran &amp; Ucapan</h3>
+      <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 18px;">
+        Silakan konfirmasi kehadiran dan tuliskan doa atau ucapan sukacita Natal.
+      </p>
+
+      <form id="rsvp-form">
+        <div class="form-group">
+          <label for="sender-name">Nama Lengkap</label>
+          <input type="text" id="sender-name" class="form-control" placeholder="Contoh: Dr. Ir. Budi Santoso / Andi (Angkatan 2024)" required />
+        </div>
+
+        <div class="form-group">
+          <label for="sender-role">Status di Jurusan Kehutanan</label>
+          <select id="sender-role" class="form-control">
+            <option value="Dosen">Bapak/Ibu Dosen</option>
+            <option value="Staf">Staf / Tenaga Kependidikan</option>
+            <option value="Mahasiswa">Mahasiswa</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sender-status">Konfirmasi Kehadiran</label>
+          <select id="sender-status" class="form-control">
+            <option value="Hadir">Hadir</option>
+            <option value="InsyaAllah / Diusahakan Hadir">Diusahakan Hadir</option>
+            <option value="Berhalangan Hadir">Berhalangan Hadir</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sender-wish">Ucapan &amp; Doa Natal</label>
+          <textarea id="sender-wish" class="form-control" rows="3" placeholder="Tuliskan ucapan Natal untuk Keluarga Besar Jurusan Kehutanan..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%;">Kirim Konfirmasi &amp; Ucapan</button>
+      </form>
+
+      <div class="wishes-list" id="wishes-list">
+        <div class="wish-item">
+          <div class="wish-header">
+            <span class="wish-name">Panitia Natal Kehutanan</span>
+            <span class="wish-badge">Hadir</span>
+          </div>
+          <div class="wish-msg">Selamat menyambut damai Natal untuk seluruh Bapak/Ibu Dosen, Staf, dan rekan-rekan Mahasiswa Jurusan Kehutanan!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Share Link Generator -->
+    <section class="section-card reveal">
+      <h3 class="section-heading" style="font-size: 1.45rem;">Buat Link Khusus Tamu</h3>
+      <p style="font-size: 0.84rem; color: var(--text-muted);">
+        Ketik nama Bapak/Ibu Dosen atau Mahasiswa untuk membuat tautan undangan personal.
+      </p>
+      <div class="share-box">
+        <input type="text" id="custom-guest-input" class="form-control" placeholder="Nama tamu (misal: Prof. Dr. Maria)" />
+        <button type="button" class="btn-secondary" id="copy-link-btn">Salin Link</button>
+      </div>
+      <p id="copy-feedback" style="font-size: 0.8rem; color: var(--sage-mid); margin-top: 8px; display: none;">
+        Tautan undangan berhasil disalin!
+      </p>
+    </section>
+
+    <!-- Closing -->
+    <section class="section-card reveal">
+      <p class="greeting-text">
+        Kehadiran Bapak/Ibu serta rekan-rekan sekalian merupakan sukacita dan kehormatan bagi kami.<br/>
+        <strong>Tuhan Yesus Memberkati</strong>
+      </p>
+      <div class="divider-ornament">✦</div>
+      <div class="closing-sign">Panitia Natal Jurusan Kehutanan</div>
+    </section>
+  </main>
+
+  <script>
+    // 1. Parse ?to= Parameter for Personalized Guest Name
+    const urlParams = new URLSearchParams(window.location.search);
+    const guestParam = urlParams.get('to');
+    if (guestParam && guestParam.trim() !== '') {
+      document.getElementById('guest-display').textContent = guestParam.trim();
+      document.getElementById('sender-name').value = guestParam.trim();
+    }
+
+    // 2. Web Audio API Gentle Music Box ("Silent Night" melody)
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+
+    const notes = [
+      { f: 392.00, d: 0.6 }, { f: 440.00, d: 0.2 }, { f: 392.00, d: 0.4 }, { f: 329.63, d: 1.0 },
+      { f: 392.00, d: 0.6 }, { f: 440.00, d: 0.2 }, { f: 392.00, d: 0.4 }, { f: 329.63, d: 1.0 },
+      { f: 587.33, d: 0.8 }, { f: 587.33, d: 0.4 }, { f: 493.88, d: 1.0 },
+      { f: 523.25, d: 0.8 }, { f: 523.25, d: 0.4 }, { f: 392.00, d: 1.0 }
+    ];
+    let noteIdx = 0;
+
+    function playNextNote() {
+      if (!isPlaying) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const n = notes[noteIdx % notes.length];
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(n.f, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + n.d * 1.3);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + n.d * 1.35);
+
+      noteIdx++;
+      melodyTimer = setTimeout(playNextNote, n.d * 950);
+    }
+
+    function toggleMusic(forcePlay = null) {
+      const btn = document.getElementById('music-toggle');
+      isPlaying = forcePlay !== null ? forcePlay : !isPlaying;
+      if (isPlaying) {
+        btn.classList.add('playing');
+        clearTimeout(melodyTimer);
+        playNextNote();
+      } else {
+        btn.classList.remove('playing');
+        clearTimeout(melodyTimer);
+      }
+    }
+
+    document.getElementById('music-toggle').addEventListener('click', () => toggleMusic());
+
+    // 3. Open Invitation Cover Transition
+    document.getElementById('open-invitation-btn').addEventListener('click', () => {
+      document.getElementById('cover-screen').classList.add('opened');
+      document.body.classList.remove('locked');
+      toggleMusic(true);
+      revealOnScroll();
+    });
+
+    // 4. Scroll Reveal Animation
+    function revealOnScroll() {
+      const reveals = document.querySelectorAll('.reveal');
+      reveals.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 40) {
+          el.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+
+    // 5. Countdown Timer to Monday, 14 December 2026 16:00
+    const eventDate = new Date('2026-12-14T16:00:00').getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, eventDate - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 6. RSVP & Wishes Form Handler
+    document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const role = document.getElementById('sender-role').value;
+      const status = document.getElementById('sender-status').value;
+      const wish = document.getElementById('sender-wish').value.trim();
+
+      if (!name || !wish) return;
+
+      const list = document.getElementById('wishes-list');
+      const item = document.createElement('div');
+      item.className = 'wish-item';
+      item.innerHTML = `
+        <div class="wish-header">
+          <span class="wish-name">${escapeHtml(name)} <small style="font-weight:400; color:#5a6e65;">(${escapeHtml(role)})</small></span>
+          <span class="wish-badge">${escapeHtml(status)}</span>
+        </div>
+        <div class="wish-msg">${escapeHtml(wish)}</div>
+      `;
+      list.prepend(item);
+      document.getElementById('sender-wish').value = '';
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // 7. Copy Personalized Guest Link
+    document.getElementById('copy-link-btn').addEventListener('click', () => {
+      const guestName = document.getElementById('custom-guest-input').value.trim();
+      const baseUrl = window.location.origin + window.location.pathname;
+      const finalUrl = guestName ? `${baseUrl}?to=${encodeURIComponent(guestName)}` : baseUrl;
+
+      navigator.clipboard.writeText(finalUrl).then(() => {
+        const fb = document.getElementById('copy-feedback');
+        fb.style.display = 'block';
+        setTimeout(() => { fb.style.display = 'none'; }, 3000);
+      });
+    });
+
+    // 8. Soft Pastel Snow & Sparkle Canvas Animation
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const colors = ['rgba(255,255,255,0.85)', 'rgba(244,182,194,0.45)', 'rgba(183,228,199,0.45)', 'rgba(229,207,167,0.5)'];
+    const flakes = Array.from({ length: 42 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 3.5 + 1.5,
+      d: Math.random() * 0.7 + 0.3,
+      angle: Math.random() * Math.PI * 2,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      flakes.forEach((f) => {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = f.color;
+        ctx.fill();
+
+        f.angle += 0.01;
+        f.y += f.d;
+        f.x += Math.sin(f.angle) * 0.45;
+
+        if (f.y > height) {
+          f.y = -10;
+          f.x = Math.random() * width;
+        }
+      });
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+  </script>
+</body>
+</html>
